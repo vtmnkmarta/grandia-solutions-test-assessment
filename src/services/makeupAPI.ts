@@ -1,4 +1,7 @@
-const BASE_URL = "http://makeup-api.herokuapp.com/api/v1/products.json";
+const BASE_URL =
+  typeof window !== "undefined" && window.location.hostname !== "localhost"
+    ? "/api/products"
+    : "http://makeup-api.herokuapp.com/api/v1/products.json";
 
 function wait(delay: number) {
   return new Promise(resolve => {
